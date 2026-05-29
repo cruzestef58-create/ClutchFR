@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClutchFR — Runeterra Wiki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-section" onclick="showSection('accueil')">
+                <div class="logo-badge" aria-hidden="true">CFR</div>
+                <div>
+                    <h1>CLUTCHFR</h1>
+                    <p>RUNETERRA WIKI</p>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showSection('accueil'); setActiveNav(this);" class="nav-link active">ACCUEIL</a></li>
+                <li><a href="#" onclick="showSection('champions'); setActiveNav(this);" class="nav-link">CHAMPIONS</a></li>
+                <li><a href="#" onclick="showSection('runes'); setActiveNav(this);" class="nav-link">RUNES</a></li>
+                <li><a href="#" onclick="showSection('builds'); setActiveNav(this);" class="nav-link">BUILDS</a></li>
+                <li><a href="#" onclick="showSection('maps'); setActiveNav(this);" class="nav-link">CARTES</a></li>
+                <li><a href="#" onclick="showSection('lore'); setActiveNav(this);" class="nav-link">LORE</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="accueil" class="section active">
+        <div class="hero-banner">
+            <div class="hero-content">
+                <h2 class="hero-title">Bienvenue sur CLUTCHFR</h2>
+                <p class="hero-subtitle">Votre guide Runeterra — champions, builds et histoires.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="showSection('champions'); setActiveNav(document.querySelector('[onclick*=champions]'))">DÉCOUVRIR LES CHAMPIONS</button>
+                    <button class="btn-secondary" onclick="showSection('lore'); setActiveNav(document.querySelector('[onclick*=lore]'))">PLONGER DANS L'HISTOIRE</button>
+                </div>
+            </div>
+            <div class="hero-background"></div>
+        </div>
+
+        <div class="features-container">
+            <div class="feature-card">
+                <div class="feature-icon">⚔️</div>
+                <h3>Champions</h3>
+                <p>160+ champions uniques avec pouvoirs exceptionnels.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Runes</h3>
+                <p>Personnalisez vos champions avec la magie des runes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Stratégie</h3>
+                <p>Les builds les plus performantes pour chaque rôle.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🗺️</div>
+                <h3>Cartes</h3>
+                <p>Découvrez les arènes et régions stratégiques.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h3>Légendes</h3>
+                <p>Plongez dans les histoires de Runeterra.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Esports</h3>
+                <p>Suivez les meilleures compétitions mondiales.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="champions" class="section">
+        <div class="section-header">
+            <h2>CHAMPIONS</h2>
+            <div class="header-line"></div>
+        </div>
+        <div class="container">
+            <div class="search-bar">
+                <input type="text" id="championSearch" placeholder="Rechercher un champion..." onkeyup="filterChampions()">
+                <select id="roleFilter" onchange="filterChampions()">
+                    <option value="">Tous les rôles</option>
+                    <option value="top">Top</option>
+                    <option value="jungle">Jungle</option>
+                    <option value="mid">Mid</option>
+                    <option value="adc">ADC</option>
+                    <option value="support">Support</option>
+                </select>
+            </div>
+            <div id="championsList" class="champions-grid"></div>
+        </div>
+    </section>
+
+    <section id="runes" class="section">
+        <div class="section-header">
+            <h2>RUNES</h2>
+            <div class="header-line"></div>
+        </div>
+        <div class="container">
+            <div class="runes-content">
+                <div class="rune-tree">
+                    <div class="rune-icon">🔥</div>
+                    <h3>Précision</h3>
+                    <p class="rune-desc">Attaque et dégâts critiques.</p>
+                    <ul>
+                        <li><strong>Attaque-éclair</strong></li>
+                        <li><strong>Présence d'esprit</strong></li>
+                        <li><strong>Légende : alacrité</strong></li>
+                        <li><strong>Coup de grâce</strong></li>
+                    </ul>
+                </div>
+                <div class="rune-tree">
+                    <div class="rune-icon">❄️</div>
+                    <h3>Domination</h3>
+                    <p class="rune-desc">Dégâts et assassinat.</p>
+                    <ul>
+                        <li><strong>Électrocution</strong></li>
+                        <li><strong>Prédateur</strong></li>
+                        <li><strong>Moisson noire</strong></li>
+                        <li><strong>Arracheur d'œil</strong></li>
+                    </ul>
+                </div>
+                <div class="rune-tree">
+                    <div class="rune-icon">🛡️</div>
+                    <h3>Ténacité</h3>
+                    <p class="rune-desc">Défense et endurance.</p>
+                    <ul>
+                        <li><strong>Volée de boucliers</strong></li>
+                        <li><strong>Fonte des écailles</strong></li>
+                        <li><strong>Conditionnement</strong></li>
+                        <li><strong>Revitalisation</strong></li>
+                    </ul>
+                </div>
+                <div class="rune-tree">
+                    <div class="rune-icon">🌟</div>
+                    <h3>Inspiration</h3>
+                    <p class="rune-desc">Magie et innovations.</p>
+                    <ul>
+                        <li><strong>Inventeur magique</strong></li>
+                        <li><strong>Temps d'arrêt</strong></li>
+                        <li><strong>Savoir-faire</strong></li>
+                        <li><strong>Parchemin cosmique</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="builds" class="section">
+        <div class="section-header">
+            <h2>BUILDS</h2>
+            <div class="header-line"></div>
+        </div>
+        <div class="container">
+            <div class="builds-grid" id="buildsList"></div>
+        </div>
+    </section>
+
+    <section id="maps" class="section">
+        <div class="section-header">
+            <h2>MAPS</h2>
+            <div class="header-line"></div>
+        </div>
+        <div class="container">
+            <div class="maps-grid">
+                <div class="map-card">
+                    <div class="map-badge">5v5</div>
+                    <h3>L'Invocateur</h3>
+                    <p>La carte classique avec 3 lignes, forêt centrale, et base ennemie.</p>
+                </div>
+                <div class="map-card">
+                    <div class="map-badge">Exploration</div>
+                    <h3>Runeterra</h3>
+                    <p>Explorez les régions de Demacia, Noxus, Piltover, Zaun et Ionie.</p>
+                </div>
+                <div class="map-card">
+                    <div class="map-badge">BR</div>
+                    <h3>Arène des Anciens</h3>
+                    <p>Une arène intense avec des combats cycliques et compétitifs.</p>
+                </div>
+                <div class="map-card">
+                    <div class="map-badge">3v3</div>
+                    <h3>Domaine du Crépuscule</h3>
+                    <p>Un terrain plus petit où chaque décision compte.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lore" class="section">
+        <div class="section-header">
+            <h2>LORE</h2>
+            <div class="header-line"></div>
+        </div>
+        <div class="container">
+            <div class="lore-content">
+                <div class="lore-card">
+                    <h3>Le Monde</h3>
+                    <p>Runeterra est un monde puissant où les runes anciennes façonnent la magie et les conflits.</p>
+                </div>
+                <div class="lore-card">
+                    <h3>Demacia</h3>
+                    <p>Un royaume noble où l'honneur et la justice guident les champions.</p>
+                </div>
+                <div class="lore-card">
+                    <h3>Noxus</h3>
+                    <p>Une cité militariste qui valorise la force et la conquête.</p>
+                </div>
+                <div class="lore-card">
+                    <h3>Piltover</h3>
+                    <p>Ville d'innovation technologique et magie hextech.</p>
+                </div>
+                <div class="lore-card">
+                    <h3>Zaun</h3>
+                    <p>Une métropole sombre, riche en expériences et rébellion.</p>
+                </div>
+                <div class="lore-card">
+                    <h3>Ionie</h3>
+                    <p>Terre spirituelle où la magie ancienne vit en harmonie avec ses habitants.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2026 ClutchFR | Site Communautaire Non-Officiel</p>
+            <p>Créé avec passion pour l'univers de Runeterra.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
