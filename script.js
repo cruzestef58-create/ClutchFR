@@ -1089,6 +1089,280 @@ function setActiveNav(element) {
     }
 }
 
+// ── Build database ─────────────────────────────────────────────────────────
+// Item IDs from DDragon 16.10.1 — image URL: https://ddragon.leagueoflegends.com/cdn/16.10.1/img/item/{id}.png
+const ITEM_IMG = id => `https://ddragon.leagueoflegends.com/cdn/16.10.1/img/item/${id}.png`;
+
+const championBuilds = {
+    // TOP fighters / tanks
+    "Aatrox":      [{ label:"Build Standard", wr:"52%", items:[6631,3071,3161,3053,3026,3047] }],
+    "Darius":      [{ label:"Build Tank-Fighter", wr:"54%", items:[6633,3071,3053,3742,3143,3047] }],
+    "Garen":       [{ label:"Build Résistant", wr:"53%", items:[6662,3742,3083,3143,3065,3047] }],
+    "Fiora":       [{ label:"Build Lames", wr:"51%", items:[3071,3044,3053,6609,3009,3074] }],
+    "Camille":     [{ label:"Build Tanky", wr:"52%", items:[6631,3071,3044,3053,6609,3047] }],
+    "Irelia":      [{ label:"Build Assassin", wr:"50%", items:[6631,3071,3044,6609,3053,3047] }],
+    "Riven":       [{ label:"Build Burst", wr:"51%", items:[6631,3071,3161,6609,3053,3047] }],
+    "Renekton":    [{ label:"Build Standard", wr:"52%", items:[6631,3053,3742,3071,3143,3047] }],
+    "Sett":        [{ label:"Build Tanky", wr:"53%", items:[6662,3742,3053,3143,3083,3047] }],
+    "Garen":       [{ label:"Build Résistant", wr:"53%", items:[6662,3742,3083,3143,3065,3047] }],
+    "Ambessa":     [{ label:"Build Guerrier", wr:"51%", items:[6631,3071,3053,3161,6609,3047] }],
+    "Cho'Gath":    [{ label:"Build Tank", wr:"54%", items:[3116,3083,3065,3143,3742,3111] }],
+    "Malphite":    [{ label:"Build AP Tank", wr:"56%", items:[4632,3116,3065,3143,3742,3047] }],
+    "Nasus":       [{ label:"Build Tank", wr:"52%", items:[6662,3742,3083,3053,3143,3047] }],
+    "Ornn":        [{ label:"Build Tank", wr:"54%", items:[4632,3068,3742,3065,3143,3047] }],
+    "Volibear":    [{ label:"Build Tank", wr:"52%", items:[6662,3742,3068,3065,3053,3047] }],
+    "Gangplank":   [{ label:"Build Crit", wr:"50%", items:[6630,3508,3031,3094,3036,3009] }],
+    "Gnar":        [{ label:"Build Tank", wr:"51%", items:[3742,3143,3053,3083,6662,3047] }],
+    "Jayce":       [{ label:"Build AD", wr:"50%", items:[6630,3071,3033,3036,6609,3047] }],
+    "Wukong":      [{ label:"Build Tank-Fight", wr:"52%", items:[6631,3742,3053,3143,3071,3047] }],
+    "Yasuo":       [{ label:"Build Crit", wr:"49%", items:[3031,3046,6672,3086,3036,3009] }],
+    "Yone":        [{ label:"Build Lethality/Crit", wr:"50%", items:[3031,6672,3046,3814,3036,3009] }],
+    "Yorick":      [{ label:"Build Tank", wr:"53%", items:[6662,3742,3083,3143,3065,3047] }],
+    "Tryndamere":  [{ label:"Build Crit", wr:"52%", items:[6672,3031,3046,3086,3036,3009] }],
+    "Trundle":     [{ label:"Build Tank", wr:"53%", items:[6662,3742,3083,3053,3143,3047] }],
+    "Urgot":       [{ label:"Build Tank", wr:"54%", items:[6631,3068,3053,3742,3143,3047] }],
+    "Pantheon":    [{ label:"Build Lethality", wr:"51%", items:[6630,3814,3035,3033,6609,3047] }],
+    "Warwick":     [{ label:"Build Tanky", wr:"52%", items:[6631,3053,3742,3065,3143,3047] }],
+    "Xin Zhao":    [{ label:"Build Tanky", wr:"51%", items:[6631,3053,3742,3143,3065,3047] }],
+    "Mordekaiser": [{ label:"Build AP", wr:"52%", items:[6656,4637,3116,3157,3065,3111] }],
+    "Gragas":      [{ label:"Build AP Tank", wr:"50%", items:[4632,3068,3116,3143,3065,3111] }],
+    "Heimerdinger":[{ label:"Build AP", wr:"53%", items:[4645,3135,3089,3157,3102,3020] }],
+    "Kennen":      [{ label:"Build AP", wr:"51%", items:[4645,3089,3135,3157,3102,3020] }],
+    "Quinn":       [{ label:"Build Lethality", wr:"50%", items:[6630,3814,3035,6609,3033,3047] }],
+    "Teemo":       [{ label:"Build AP", wr:"52%", items:[4645,3135,3089,3157,3102,3020] }],
+    "Dr. Mundo":   [{ label:"Build Tank", wr:"54%", items:[6662,3742,3083,3065,3143,3047] }],
+    "Poppy":       [{ label:"Build Tank", wr:"52%", items:[3742,3053,3143,3065,4632,3047] }],
+    "Singed":      [{ label:"Build Tank AP", wr:"53%", items:[4632,3068,3116,3065,3742,3111] }],
+    "Olaf":        [{ label:"Build Tank-AD", wr:"52%", items:[6631,3742,3053,3065,3143,3047] }],
+
+    // JUNGLE
+    "Vi":          [{ label:"Build Tank", wr:"51%", items:[6631,3742,3053,3143,3065,3047] }],
+    "Viego":       [{ label:"Build Assassin", wr:"50%", items:[6631,3161,3053,6609,3814,3047] }],
+    "Lee Sin":     [{ label:"Build Standard", wr:"51%", items:[6631,3071,3053,3161,6609,3047] }],
+    "Khazix":      [{ label:"Build Lethality", wr:"52%", items:[6630,3814,3035,3142,6609,3047] }],
+    "Rengar":      [{ label:"Build Lethality", wr:"51%", items:[6630,3814,3035,3142,6609,3047] }],
+    "Kindred":     [{ label:"Build Crit-AD", wr:"50%", items:[6672,3031,3046,3086,3036,3009] }],
+    "Nocturne":    [{ label:"Build Lethality", wr:"52%", items:[6630,3814,6609,3035,3033,3047] }],
+    "Master Yi":   [{ label:"Build Attack Speed", wr:"52%", items:[6672,3124,3091,3155,3031,3009] }],
+    "Warwick":     [{ label:"Build Tank", wr:"52%", items:[6631,3053,3742,3065,3143,3047] }],
+    "Amumu":       [{ label:"Build AP Tank", wr:"56%", items:[4632,3068,3116,3143,3065,3111] }],
+    "Hecarim":     [{ label:"Build Tank", wr:"53%", items:[6631,3742,3053,3143,3065,3047] }],
+    "Ekko":        [{ label:"Build AP Carry", wr:"51%", items:[4645,3135,3089,3157,3102,3020] }],
+    "Nidalee":     [{ label:"Build AP", wr:"50%", items:[4645,3135,3089,3157,3165,3020] }],
+    "Graves":      [{ label:"Build AD Jungle", wr:"51%", items:[6630,3071,3033,3814,3036,3047] }],
+    "Fiddlesticks":[{ label:"Build AP", wr:"53%", items:[4645,3135,3089,3157,3102,3020] }],
+    "Poppy":       [{ label:"Build Tank Jungle", wr:"52%", items:[3742,3053,3143,3065,4632,3047] }],
+    "Diana":       [{ label:"Build AP", wr:"52%", items:[4645,3135,3089,3157,3102,3111] }],
+    "Evelynn":     [{ label:"Build AP Assassin", wr:"51%", items:[4645,3135,3089,3157,3165,3020] }],
+    "Elise":       [{ label:"Build AP", wr:"50%", items:[4645,3135,3089,3157,3165,3020] }],
+    "Sejuani":     [{ label:"Build Tank", wr:"54%", items:[4632,3742,3068,3143,3065,3111] }],
+    "Jarvan IV":   [{ label:"Build Tank", wr:"52%", items:[6631,3742,3068,3143,3065,3047] }],
+    "Wukong":      [{ label:"Build Jungle", wr:"52%", items:[6631,3742,3053,3143,3071,3047] }],
+    "Shaco":       [{ label:"Build Lethality", wr:"51%", items:[6630,3814,3035,3142,6609,3047] }],
+    "Vi":          [{ label:"Build Tank Engage", wr:"51%", items:[6631,3742,3053,3143,3065,3047] }],
+    "Zac":         [{ label:"Build Tank", wr:"54%", items:[4632,3742,3068,3143,3065,3111] }],
+    "Bel'Veth":    [{ label:"Build Attack Speed", wr:"50%", items:[6672,3124,3091,3155,3031,3009] }],
+    "Briar":       [{ label:"Build AD Tank", wr:"52%", items:[6631,3071,3053,3742,6609,3047] }],
+    "Ivern":       [{ label:"Build Support Jungle", wr:"51%", items:[3050,3109,3190,3011,3068,3111] }],
+
+    // MID
+    "Ahri":        [{ label:"Build Carry", wr:"53%", items:[4645,3135,3165,3089,3157,3020] }],
+    "Akali":       [{ label:"Build Assassin", wr:"50%", items:[4645,3135,3089,3157,3165,3020] }],
+    "Zed":         [{ label:"Build Lethality", wr:"51%", items:[6630,3814,3035,3142,6609,3047] }],
+    "Syndra":      [{ label:"Build Burst AP", wr:"52%", items:[4645,3135,3089,3165,3157,3020] }],
+    "Lux":         [{ label:"Build Full AP", wr:"53%", items:[4645,3135,3089,3157,3102,3020] }],
+    "Viktor":      [{ label:"Build AP Standard", wr:"52%", items:[4645,3135,3089,3165,3157,3020] }],
+    "Orianna":     [{ label:"Build AP Standard", wr:"52%", items:[4645,3135,3089,3157,3165,3020] }],
+    "Fizz":        [{ label:"Build AP Assassin", wr:"51%", items:[4645,3135,3089,3157,3165,3020] }],
+    "Katarina":    [{ label:"Build AP Assassin", wr:"50%", items:[4645,3135,3165,3089,3157,3020] }],
+    "Talon":       [{ label:"Build Lethality", wr:"51%", items:[6630,3814,3035,3142,6609,3047] }],
+    "Annie":       [{ label:"Build Full AP", wr:"52%", items:[4645,3135,3089,3157,3165,3020] }],
+    "Veigar":      [{ label:"Build Full AP", wr:"54%", items:[4645,3135,3089,3157,3165,3020] }],
+    "Xerath":      [{ label:"Build Full AP", wr:"52%", items:[4645,3135,3089,3165,3157,3020] }],
+    "Ziggs":       [{ label:"Build Full AP", wr:"52%", items:[4645,3135,3089,3165,3157,3020] }],
+    "Cassiopeia":  [{ label:"Build AP", wr:"52%", items:[4645,3135,3089,3165,3157,3020] }],
+    "Azir":        [{ label:"Build AP", wr:"50%", items:[4645,3135,3089,3165,3157,3020] }],
+    "Galio":       [{ label:"Build AP Tank", wr:"52%", items:[4632,3068,3116,3157,3065,3111] }],
+    "LeBlanc":     [{ label:"Build AP Burst", wr:"51%", items:[4645,3135,3089,3157,3165,3020] }],
+    "Twisted Fate":[{ label:"Build AP", wr:"51%", items:[4645,3135,3089,3157,3165,3020] }],
+    "Zoe":         [{ label:"Build AP Burst", wr:"51%", items:[4645,3135,3089,3157,3165,3020] }],
+    "Malzahar":    [{ label:"Build AP", wr:"53%", items:[4645,3135,3089,3165,3157,3020] }],
+    "Aurelion Sol":[{ label:"Build AP", wr:"52%", items:[4645,3135,3089,3165,3157,3020] }],
+    "Aurora":      [{ label:"Build AP", wr:"51%", items:[4645,3135,3089,3157,3165,3020] }],
+    "Taliyah":     [{ label:"Build AP Roam", wr:"51%", items:[4645,3135,3089,3165,3157,3020] }],
+    "Qiyana":      [{ label:"Build Lethality", wr:"50%", items:[6630,3814,3035,3142,6609,3047] }],
+    "Anivia":      [{ label:"Build AP", wr:"53%", items:[4645,3135,3089,3165,3157,3020] }],
+    "Corki":       [{ label:"Build AD/AP", wr:"50%", items:[3508,3094,3031,3046,3036,3009] }],
+    "Brand":       [{ label:"Build AP", wr:"52%", items:[4645,3135,3089,3165,3157,3020] }],
+    "Vladimir":    [{ label:"Build AP", wr:"52%", items:[4637,3135,3089,3165,3157,3020] }],
+    "Ryze":        [{ label:"Build AP Mana", wr:"50%", items:[4638,3135,3089,3165,3157,3020] }],
+    "Ekko":        [{ label:"Build AP", wr:"51%", items:[4645,3135,3089,3157,3102,3020] }],
+    "Elise":       [{ label:"Build AP Mid", wr:"50%", items:[4645,3135,3089,3165,3157,3020] }],
+    "Evelynn":     [{ label:"Build AP Mid", wr:"51%", items:[4645,3135,3089,3165,3157,3020] }],
+
+    // ADC
+    "Jinx":        [{ label:"Build Crit", wr:"53%", items:[6672,3031,3094,3046,3036,3009] }],
+    "Caitlyn":     [{ label:"Build Crit", wr:"52%", items:[6670,3031,3094,3046,3036,3009] }],
+    "Ashe":        [{ label:"Build Crit", wr:"52%", items:[3031,3094,3046,6672,3036,3009] }],
+    "Ezreal":      [{ label:"Build AD/AP", wr:"50%", items:[3087,3094,3046,3508,3031,3009] }],
+    "Draven":      [{ label:"Build AD", wr:"51%", items:[3031,3094,3072,3046,3036,3009] }],
+    "Jhin":        [{ label:"Build Crit Lethality", wr:"52%", items:[6670,3031,3094,3046,3033,3009] }],
+    "Vayne":       [{ label:"Build Crit+Onhit", wr:"51%", items:[6672,3124,3031,3046,3091,3009] }],
+    "Miss Fortune":[{ label:"Build Crit", wr:"52%", items:[6670,3031,3094,3046,3036,3009] }],
+    "Lucian":      [{ label:"Build AD", wr:"50%", items:[6670,3031,3094,3046,3036,3009] }],
+    "Tristana":    [{ label:"Build Crit+AS", wr:"52%", items:[6672,3031,3046,3094,3036,3009] }],
+    "Sivir":       [{ label:"Build Crit", wr:"52%", items:[6672,3031,3094,3046,3036,3009] }],
+    "Kog'Maw":     [{ label:"Build On-Hit", wr:"53%", items:[3124,3091,3115,6672,3046,3009] }],
+    "Xayah":       [{ label:"Build Crit", wr:"52%", items:[6672,3031,3094,3046,3036,3009] }],
+    "Aphelios":    [{ label:"Build Crit", wr:"50%", items:[6672,3031,3094,3046,3036,3009] }],
+    "Kalista":     [{ label:"Build On-Hit", wr:"50%", items:[3124,3091,6672,3046,3031,3009] }],
+    "Samira":      [{ label:"Build AD Crit", wr:"52%", items:[6672,3031,3094,3143,3046,3009] }],
+    "Twitch":      [{ label:"Build On-Hit", wr:"51%", items:[6672,3124,3091,3031,3115,3009] }],
+    "Varus":       [{ label:"Build Lethality", wr:"51%", items:[6670,3031,3094,3046,3033,3009] }],
+    "Akshan":      [{ label:"Build Crit", wr:"50%", items:[6670,3031,3094,3046,3036,3009] }],
+    "Nilah":       [{ label:"Build Crit", wr:"51%", items:[6672,3031,3094,3046,3036,3009] }],
+    "Yunara":      [{ label:"Build ADC", wr:"51%", items:[6672,3031,3094,3046,3036,3009] }],
+    "Corki":       [{ label:"Build ADC", wr:"50%", items:[3508,3094,3031,3046,3036,3009] }],
+
+    // SUPPORT
+    "Thresh":      [{ label:"Build Tank Support", wr:"52%", items:[3109,3190,3050,3068,3143,3111] }],
+    "Lulu":        [{ label:"Build Bouclier", wr:"53%", items:[3050,3109,3190,3011,4642,3158] }],
+    "Nautilus":    [{ label:"Build Tank Engage", wr:"54%", items:[4632,3742,3068,3143,3065,3111] }],
+    "Leona":       [{ label:"Build Tank Engage", wr:"55%", items:[4632,3742,3068,3143,3065,3047] }],
+    "Blitzcrank":  [{ label:"Build Tank", wr:"52%", items:[4632,3742,3068,3143,3065,3111] }],
+    "Janna":       [{ label:"Build Enchanteur", wr:"54%", items:[3050,3109,3190,3011,4642,3158] }],
+    "Soraka":      [{ label:"Build Heal Support", wr:"54%", items:[3050,3109,3116,3011,4642,3158] }],
+    "Nami":        [{ label:"Build Enchanteur", wr:"53%", items:[3050,3109,3011,3190,4642,3158] }],
+    "Bard":        [{ label:"Build AP Tank", wr:"51%", items:[4632,3068,3116,3109,3065,3111] }],
+    "Zilean":      [{ label:"Build AP Support", wr:"53%", items:[4632,3116,3157,3190,3065,3158] }],
+    "Morgana":     [{ label:"Build AP Support", wr:"52%", items:[4632,3116,3157,3190,3065,3158] }],
+    "Zyra":        [{ label:"Build AP Support", wr:"52%", items:[4632,3116,3157,3190,3065,3158] }],
+    "Lux":         [{ label:"Build AP Support", wr:"52%", items:[4645,3135,3089,3157,3165,3020] }],
+    "Senna":       [{ label:"Build AD Support", wr:"51%", items:[3031,3094,3046,6672,3036,3009] }],
+    "Yuumi":       [{ label:"Build Enchanteur", wr:"50%", items:[3050,3109,3011,4642,3116,3158] }],
+    "Renata Glasc":[{ label:"Build AP Support", wr:"51%", items:[4632,3116,3157,3190,3065,3158] }],
+    "Seraphine":   [{ label:"Build AP Carry", wr:"52%", items:[4645,3135,3089,3165,3157,3020] }],
+    "Vel'Koz":     [{ label:"Build AP Support", wr:"52%", items:[4645,3135,3089,3157,3165,3020] }],
+    "Brand":       [{ label:"Build AP Support", wr:"51%", items:[4645,3135,3089,3165,3157,3020] }],
+    "Pyke":        [{ label:"Build Lethality", wr:"51%", items:[6630,3814,3035,3142,6609,3047] }],
+    "Karma":       [{ label:"Build Enchanteur", wr:"52%", items:[3050,3109,3190,3011,4642,3158] }],
+    "Sona":        [{ label:"Build Enchanteur", wr:"54%", items:[3050,3109,3190,3011,4642,3158] }],
+    "Rakan":       [{ label:"Build Tank Engage", wr:"52%", items:[3109,3190,4632,3742,3068,3111] }],
+    "Milio":       [{ label:"Build Enchanteur", wr:"53%", items:[3050,3109,3011,3190,4642,3158] }],
+};
+
+// Fallback build par rôle si le champion n'est pas dans la liste
+const roleFallback = {
+    top:     [{ label:"Build Standard Top", wr:"50%", items:[6631,3053,3742,3143,3065,3047] }],
+    jungle:  [{ label:"Build Standard Jungle", wr:"50%", items:[6631,3742,3053,3143,3065,3047] }],
+    mid:     [{ label:"Build Standard Mid", wr:"50%", items:[4645,3135,3089,3157,3165,3020] }],
+    adc:     [{ label:"Build Standard ADC", wr:"50%", items:[6672,3031,3094,3046,3036,3009] }],
+    support: [{ label:"Build Standard Support", wr:"50%", items:[3109,3190,4632,3742,3065,3111] }],
+};
+
+// Item names lookup (IDs les plus courants)
+const itemNames = {
+    1001:"Bottes",3006:"Bottes de la lucidité",3009:"Bottes des Champions",3020:"Bottes du Sorcier",3047:"Semelles d'Armure",
+    3111:"Bottes de la Légèreté",3158:"Bottes d'Ionie",
+    3031:"Lame de l'infini",3072:"Soif de Sang",3086:"Zéale Fantôme",3094:"Tir Rapide",3046:"Lame Sifflante",3036:"Briseur de Plaque",
+    3033:"Mortal Reminder",3035:"Frappe Abyssale",3142:"Crête Juvéile",3814:"Lame des Abyss",
+    6630:"Bourreau Nocturne",6670:"Glaive Hémorragique",6671:"Épée Spectrale",6672:"Kranken Rage",6609:"Éclat de Pierre",
+    6692:"Éclat de Nuit",6676:"Nœud d'Étoile",6695:"Seul Survivant",
+    3071:"Briseur Noir",3033:"Mortal Reminder",3161:"Coup de Faucille",3053:"Gauntlet de Steraks",
+    3143:"Randuins Augure",3742:"Protège-os",3083:"Armure de Warmogs",3065:"Manteau de l'Aube",3068:"Flamme de Sunfire",
+    6631:"Stridebreaker",6632:"Divine Sunderer",6633:"Trinity Force",6662:"Plaque Iceborn",
+    4632:"Soufflure du Vide",4637:"Sablier de Liandry",4638:"Bâton du Flux",4645:"Rabadon",
+    3135:"Lance Vide",3089:"Chapeau de Rabadon",3102:"Manteau de Banshee",3157:"Sablier de Zhonyas",3116:"Orbe du Rylay",
+    3165:"Morellonomicon",3128:"Goule Hatreuse",
+    6656:"Mélodie des Ombres",6657:"Livre de Luden",6621:"Couronne de Nocturne",
+    3124:"Shiv de Nashors",3091:"Esprit du Sorcier",3115:"Nashors Tooth",3155:"Hexdrinker",
+    3026:"Ange Gardien",3050:"Chevalière Ardente",3109:"Bouclier Solaire",3190:"Bouclier de Locket",
+    3011:"Brillance Glacée",4642:"Orbe Élémentaire",3023:"Cœur Glacé",
+    4403:"Bouclier du Preux",8001:"Sterak Gage",3039:"Méridien Archangélique",
+    3074:"Hydre Brutale",3748:"Vraie Hydre",3078:"Trinity Force",3044:"Phage",
+};
+
+function getItemName(id) {
+    return itemNames[id] || `Item ${id}`;
+}
+
+function getChampionBuilds(champion) {
+    return championBuilds[champion.name] || roleFallback[champion.role] || roleFallback.mid;
+}
+
+// ── Modal ─────────────────────────────────────────────────────────────────────
+function createModal() {
+    if (document.getElementById('buildModal')) return;
+    const modal = document.createElement('div');
+    modal.id = 'buildModal';
+    modal.className = 'build-modal';
+    modal.innerHTML = `
+        <div class="build-modal-backdrop" onclick="closeModal()"></div>
+        <div class="build-modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="modalBody"></div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+}
+
+function openChampionModal(champion) {
+    createModal();
+    const builds = getChampionBuilds(champion);
+    const patch = "16.10.1";
+
+    const buildsHTML = builds.map(b => `
+        <div class="modal-build-block">
+            <div class="modal-build-header">
+                <span class="modal-build-label">${b.label}</span>
+                <span class="modal-winrate">Winrate <strong>${b.wr}</strong></span>
+            </div>
+            <div class="modal-items-row">
+                ${b.items.map(id => `
+                    <div class="modal-item-slot" title="${getItemName(id)}">
+                        <img
+                            src="https://ddragon.leagueoflegends.com/cdn/${patch}/img/item/${id}.png"
+                            alt="${getItemName(id)}"
+                            onerror="this.src='https://ddragon.leagueoflegends.com/cdn/${patch}/img/item/1001.png'"
+                        >
+                        <span class="modal-item-name">${getItemName(id)}</span>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `).join('');
+
+    document.getElementById('modalBody').innerHTML = `
+        <div class="modal-champion-header">
+            <img src="${champion.image}" alt="${champion.name}" class="modal-champ-img"
+                 onerror="this.style.display='none'">
+            <div>
+                <h2 class="modal-champ-name">${champion.name}</h2>
+                <p class="modal-champ-title">${champion.description}</p>
+                <span class="modal-role-badge">${champion.role.toUpperCase()}</span>
+            </div>
+        </div>
+        <div class="modal-builds-section">
+            <h3 class="modal-section-title">⚔️ BUILDS RECOMMANDÉS</h3>
+            ${buildsHTML}
+        </div>
+    `;
+
+    document.getElementById('buildModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    const modal = document.getElementById('buildModal');
+    if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── loadChampions ─────────────────────────────────────────────────────────────
 function loadChampions() {
     const championsList = document.getElementById('championsList');
     championsList.innerHTML = '';
@@ -1097,10 +1371,26 @@ function loadChampions() {
         const card = document.createElement('div');
         card.className = 'champion-card';
         card.setAttribute('data-role', champion.role);
+        card.style.cursor = 'pointer';
+        card.onclick = () => openChampionModal(champion);
         card.innerHTML = `
-            <h4>${champion.name}</h4>
-            <p class="role">${champion.role}</p>
-            <p class="description">${champion.description}</p>
+            <div class="champion-img-wrapper">
+                <img
+                    src="${champion.image}"
+                    alt="${champion.name}"
+                    class="champion-img"
+                    loading="lazy"
+                    onerror="this.style.display='none'; this.parentElement.classList.add('no-img');"
+                >
+                <div class="champion-card-overlay">
+                    <span class="card-build-hint">⚔️ Voir le build</span>
+                </div>
+            </div>
+            <div class="champion-card-body">
+                <h4>${champion.name}</h4>
+                <p class="role">${champion.role.toUpperCase()}</p>
+                <p class="description">${champion.description}</p>
+            </div>
         `;
         championsList.appendChild(card);
     });
